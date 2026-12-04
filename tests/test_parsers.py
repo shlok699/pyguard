@@ -25,7 +25,7 @@ def test_pyproject_dependencies(tmp_path: Path):
     assert {item.name for item in dependencies} == {"requests", "packaging", "pytest"}
     assert notes == []
 
- 
+
 def test_requirements_comments_and_hashes_are_removed(tmp_path: Path):
     path = tmp_path / "requirements.txt"
     path.write_text(
