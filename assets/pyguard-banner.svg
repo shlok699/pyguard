@@ -1,0 +1,18 @@
+ <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="340" viewBox="0 0 1200 340">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#07172b"/><stop offset=".55" stop-color="#0b1220"/><stop offset="1" stop-color="#17102d"/></linearGradient>
+  <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#22d3ee"/><stop offset="1" stop-color="#818cf8"/></linearGradient>
+  <filter id="glow"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="1200" height="340" rx="22" fill="url(#bg)"/>
+<g opacity=".18" stroke="#38bdf8" fill="none"><path d="M0 75H310L370 15H520M0 280H250L330 200H470M820 0V65L900 145H1200M890 340V275L980 185H1200"/><path d="M0 110H250L300 60H470M760 0V45L830 115H1200M0 240H210L290 160H410M960 340V300L1050 210H1200"/></g>
+<g transform="translate(105 76)" filter="url(#glow)">
+ <path d="M90 0 164 30V105c0 57-34 93-74 116-40-23-74-59-74-116V30Z" fill="#0b2742" stroke="url(#accent)" stroke-width="8"/>
+ <path d="m52 111 26 26 52-60" fill="none" stroke="#67e8f9" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="335" y="142" fill="#f8fafc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="78" font-weight="750" letter-spacing="-2">PyGuard</text>
+<text x="341" y="190" fill="#a5f3fc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="25" font-weight="600" letter-spacing="4">SCAN  •  ANALYZE  •  REVIEW</text>
+<text x="341" y="238" fill="#cbd5e1" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="21">A practical dependency audit tool for Python projects</text>
+<g transform="translate(900 76)" opacity=".9"><rect width="210" height="145" rx="14" fill="#0b1e33" stroke="#2563eb" stroke-width="2"/><rect x="17" y="18" width="176" height="94" rx="7" fill="#07111f" stroke="#164e63"/><path d="M82 40 105 29l23 11v24c0 18-10 29-23 37-13-8-23-19-23-37Z" fill="#0e7490" stroke="#67e8f9" stroke-width="2"/><path d="m94 63 8 8 16-18" fill="none" stroke="#ecfeff" stroke-width="4" stroke-linecap="round"/><path d="M-12 154H222l-23 15H11Z" fill="#334155" stroke="#64748b"/></g>
+<text x="600" y="309" text-anchor="middle" fill="#64748b" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" letter-spacing="2">OPEN SOURCE  •  PYTHON 3.10+</text>
+</svg>
