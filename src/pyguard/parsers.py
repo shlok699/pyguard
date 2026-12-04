@@ -12,8 +12,8 @@ from packaging.requirements import InvalidRequirement, Requirement
 
 from .models import Dependency
 
-_HASH_RE = re.compile(r"\\s+--hash=[^\\s]+")
-_COMMENT_RE = re.compile(r"\\s+#.*$")
+_HASH_RE = re.compile(r"\s+--hash=[^\s]+")
+_COMMENT_RE = re.compile(r"\s+#.*$")
 
 
 def _parse_requirement_line(line: str, source: str) -> Dependency | None:
