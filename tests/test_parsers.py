@@ -24,3 +24,16 @@ def test_pyproject_dependencies(tmp_path: Path):
     dependencies, notes = parse_pyproject(path)
     assert {item.name for item in dependencies} == {"requests", "packaging", "pytest"}
     assert notes == []
+
+ 
+def test_requirements_comments_and_hashes_are_removed(tmp_path: Path):
+    path = tmp_path / "requirements.txt"
+    path.write_text(
+        "requests==2.31.0 --hash=sha256:abcdef  # pinned dependency\n",
+        encoding="utf-8",
+    )
+    dependencies, notes = parse_requirements(path)
+    assert len(dependencies) == 1
+    assert dependencies[0].name == "requests"
+    assert dependencies[0].version == "2.31.0"
+    assert notes == []
