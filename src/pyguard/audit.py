@@ -1,4 +1,7 @@
 """Dependency audit orchestration."""
+
+import requests
+
 from .clients import RegistryClient
 from .models import AuditFinding, Dependency
 
@@ -18,7 +21,8 @@ def audit_dependencies(
                 finding.vulnerabilities = registry.vulnerabilities(
                     dependency.name, dependency.version
                 )
-        except Exception as exc:  # retain a finding so one package does not stop the scan
+        except (requests.RequestException, ValueError, KeyError) as exc:
+            # Keep the scan running when a registry request or response is invalid.
             finding.error = f"{type(exc).__name__}: {exc}"
         findings.append(finding)
     return findings
