@@ -1,6 +1,7 @@
 """Conservative readers for common Python dependency declarations."""
-from pathlib import Path
+
 import re
+from pathlib import Path
 
 try:
     import tomllib
@@ -11,14 +12,14 @@ from packaging.requirements import InvalidRequirement, Requirement
 
 from .models import Dependency
 
-_HASH_RE = re.compile(r"\s+--hash=[^\s]+")
-_COMMENT_RE = re.compile(r"\s+#.*$")
+_HASH_RE = re.compile(r"\\s+--hash=[^\\s]+")
+_COMMENT_RE = re.compile(r"\\s+#.*$")
 
 
 def _parse_requirement_line(line: str, source: str) -> Dependency | None:
     cleaned = _COMMENT_RE.sub("", line.strip())
     cleaned = _HASH_RE.sub("", cleaned).strip()
-    if not cleaned or cleaned.startswith("#") or cleaned.startswith("-"):
+    if not cleaned or cleaned.startswith(("#", "-")):
         return None
     try:
         req = Requirement(cleaned)
