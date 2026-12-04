@@ -8,7 +8,7 @@ from .models import AuditFinding
 
 def write_json(findings: list[AuditFinding], path: Path) -> None:
     payload = {"tool": "PyGuard", "version": "0.1.0", "findings": [item.to_dict() for item in findings]}
-    path.write_text(json.dumps(payload, indent=2) + "\\n", encoding="utf-8")
+    path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
 
 
 def write_sbom(findings: list[AuditFinding], path: Path) -> None:
@@ -25,4 +25,4 @@ def write_sbom(findings: list[AuditFinding], path: Path) -> None:
         "version": 1,
         "components": components,
     }
-    path.write_text(json.dumps(payload, indent=2) + "\\n", encoding="utf-8")
+    path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
