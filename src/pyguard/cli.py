@@ -1,6 +1,8 @@
 """Command-line interface."""
+
 import argparse
 from pathlib import Path
+
 from .audit import audit_dependencies
 from .parsers import discover_dependencies
 from .report import write_json, write_sbom
